@@ -20,6 +20,19 @@ Por ser uma pesquisa pontual, não há histórico de rodadas — para uma nova
 rodada, os votos antigos podem ser apagados do banco (ou avise para eu
 adicionar suporte a rodadas com data).
 
+## Avaliação de desempenho
+
+Segundo formulário, em `/avaliacao`: o líder se identifica (nome completo +
+CPF), vê a lista dos seus liderados (de todos os setores que lidera) e avalia
+cada um com notas de 0 a 10 nas 10 perguntas, mais 3 campos de texto (pontos
+fortes, pontos a desenvolver, reconhecimento). Cada líder avalia cada
+liderado uma única vez; pode fazer em várias sessões (a lista mostra quem já
+foi avaliado). As perguntas e a escala ficam em `app/avaliacao_config.py`.
+
+Os resultados ficam em `/resultados/avaliacoes` (mesma senha de `/resultados`):
+progresso por líder, notas por setor/colaborador, média, classificação e
+download em CSV.
+
 ## Rodando localmente
 
 ```bash

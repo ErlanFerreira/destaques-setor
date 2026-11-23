@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avaliação de Desempenho</title>
+<link rel="icon" type="image/png" href="/static/favicon-hex.png">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="app-shell app-shell-topo">
+  <main class="card card-larga">
+    <img src="/static/logo-transrota.png" alt="Grupo Transrota" class="logo">
+    <h1>Avaliação de Desempenho</h1>
+    <p class="subtitle">Avalie cada um dos seus liderados. Use notas de 0 a 10 em todas as perguntas.</p>
+
+    <details class="escala">
+      <summary>Ver escala de avaliação</summary>
+      <ul>
+        {% for minimo, maximo, rotulo in escala %}
+        <li><strong>{{ minimo }} a {{ maximo }}</strong> – {{ rotulo }}</li>
+        {% endfor %}
+      </ul>
+    </details>
+
+    <!-- Etapa 1: identificação -->
+    <section id="etapa-id">
+      <div class="campo">
+        <label for="lider-nome">1. Seu nome completo (líder)</label>
+        <input type="text" id="lider-nome" autocomplete="off" placeholder="Digite seu nome completo">
+      </div>
+      <div class="campo">
+        <label for="lider-cpf">2. Seu CPF</label>
+        <input type="text" id="lider-cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14">
+      </div>
+      <div id="msg-id" class="msg erro" hidden></div>
+      <button type="button" id="btn-entrar" class="btn-principal">Continuar</button>
+    </section>
+
+    <!-- Etapa 2: lista de liderados -->
+    <section id="etapa-lista" hidden>
+      <p id="progresso" class="hint"></p>
+      <div id="lista-liderados" class="lista-radio"></div>
+    </section>
+
+    <!-- Etapa 3: formulário de avaliação -->
+    <form id="form-aval" novalidate hidden>
+      <button type="button" id="btn-voltar" class="btn-link">&larr; Voltar à lista</button>
+      <h2 id="aval-titulo"></h2>
+
+      {% for pergunta in perguntas %}
+      {% set i = loop.index %}
+      <fieldset class="pergunta" data-pergunta="{{ i }}">
+        <legend>{{ i }}. {{ pergunta }}</legend>
+        <div class="notas">
+          {% for n in range(0, 11) %}
+          <label class="nota"><input type="radio" name="p{{ i }}" value="{{ n }}"><span>{{ n }}</span></label>
+          {% endfor %}
+        </div>
+        <p class="conceito" id="conceito-{{ i }}"></p>
+      </fieldset>
+      {% endfor %}
+
+      {% for campo, titulo, ajuda in textos %}
+      <div class="campo">
+        <label for="t-{{ campo }}">{{ titulo }}</label>
+        <textarea id="t-{{ campo }}" name="{{ campo }}" rows="3" maxlength="2000" placeholder="{{ ajuda }}"></textarea>
+      </div>
+      {% endfor %}
+
+      <div id="msg-aval" class="msg erro" hidden></div>
+      <button type="submit" id="btn-enviar" class="btn-principal">Salvar avaliação</button>
+    </form>
+  </main>
+</div>
+<script>
+  window.ESCALA = {{ escala | tojson }};
+</script>
+<script src="/static/avaliacao.js"></script>
+</body>
+</html>

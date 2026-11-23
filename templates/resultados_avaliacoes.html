@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultados das Avaliações</title>
+<link rel="icon" type="image/png" href="/static/favicon-hex.png">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="app-shell app-shell-topo">
+  <main class="card card-extra">
+    <img src="/static/logo-transrota.png" alt="Grupo Transrota" class="logo">
+    <h1>Resultados das Avaliações</h1>
+    <p class="subtitle">
+      {{ total }} avaliação(ões) registrada(s).
+      <a href="/resultados">Votação de destaques</a> ·
+      <a href="/resultados/avaliacoes.csv">Baixar planilha (CSV)</a>
+    </p>
+
+    <details class="escala" open>
+      <summary>Progresso por líder</summary>
+      <table class="tabela-resultados">
+        <thead><tr><th>Líder</th><th>Avaliados</th><th>Total</th></tr></thead>
+        <tbody>
+          {% for p in progresso %}
+          <tr>
+            <td>{{ p.lider }}</td>
+            <td>{{ p.feitas }}</td>
+            <td>{{ p.total }}{% if p.feitas == p.total and p.total > 0 %} ✔{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </details>
+
+    {% for grupo in grupos %}
+    <section class="grupo-setor">
+      <h2>{{ grupo.setor }}</h2>
+      <div class="tabela-rolagem">
+        <table class="tabela-resultados">
+          <thead>
+            <tr>
+              <th>Colaborador</th><th>Líder</th>
+              {% for i in range(1, n_perguntas + 1) %}<th class="num">P{{ i }}</th>{% endfor %}
+              <th class="num">Média</th><th>Classificação</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for it in grupo.itens %}
+            <tr>
+              <td>
+                <details>
+                  <summary>{{ it.funcionario }}</summary>
+                  <div class="comentarios">
+                    <p><strong>Pontos fortes:</strong> {{ it.pontos_fortes or "—" }}</p>
+                    <p><strong>Pontos a desenvolver:</strong> {{ it.pontos_desenvolver or "—" }}</p>
+                    <p><strong>Reconhecimento:</strong> {{ it.reconhecimento or "—" }}</p>
+                    <p class="hint-cinza">Avaliado em {{ it.data }}</p>
+                  </div>
+                </details>
+              </td>
+              <td>{{ it.lider }}</td>
+              {% for n in it.notas %}<td class="num">{{ n }}</td>{% endfor %}
+              <td class="num"><strong>{{ "%.1f"|format(it.media)|replace(".", ",") }}</strong></td>
+              <td>{{ it.classificacao }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endfor %}
+  </main>
+</div>
+</body>
+</html>

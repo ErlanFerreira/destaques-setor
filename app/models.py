@@ -1,6 +1,6 @@
 import datetime
 
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import relationship
 
 from .db import Base
@@ -48,3 +48,37 @@ class Voto(Base):
 
     lider = relationship("Lider")
     funcionario = relationship("Funcionario")
+
+
+class Avaliacao(Base):
+    __tablename__ = "avaliacoes"
+    __table_args__ = (UniqueConstraint("lider_id", "funcionario_id", name="uq_avaliacao_lider_funcionario"),)
+
+    id = Column(Integer, primary_key=True)
+    lider_id = Column(Integer, ForeignKey("lideres.id"), nullable=False)
+    funcionario_id = Column(Integer, ForeignKey("funcionarios.id"), nullable=False, index=True)
+    nota_1 = Column(Integer, nullable=False)
+    nota_2 = Column(Integer, nullable=False)
+    nota_3 = Column(Integer, nullable=False)
+    nota_4 = Column(Integer, nullable=False)
+    nota_5 = Column(Integer, nullable=False)
+    nota_6 = Column(Integer, nullable=False)
+    nota_7 = Column(Integer, nullable=False)
+    nota_8 = Column(Integer, nullable=False)
+    nota_9 = Column(Integer, nullable=False)
+    nota_10 = Column(Integer, nullable=False)
+    pontos_fortes = Column(Text, nullable=True)
+    pontos_desenvolver = Column(Text, nullable=True)
+    reconhecimento = Column(Text, nullable=True)
+    criado_em = Column(DateTime, default=datetime.datetime.utcnow)
+
+    lider = relationship("Lider")
+    funcionario = relationship("Funcionario")
+
+    @property
+    def notas(self):
+        return [getattr(self, f"nota_{i}") for i in range(1, 11)]
+
+    @property
+    def media(self):
+        return sum(self.notas) / 10
