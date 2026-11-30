@@ -29,8 +29,24 @@ def normalizar(valor):
     return (str(valor).strip() if valor is not None else "")
 
 
+def cpf_valido(cpf):
+    if len(cpf) != 11 or cpf == cpf[0] * 11:
+        return False
+    for n in (9, 10):
+        soma = sum(int(cpf[i]) * (n + 1 - i) for i in range(n))
+        if (soma * 10 % 11) % 10 != int(cpf[n]):
+            return False
+    return True
+
+
 def normalizar_cpf(valor):
-    return re.sub(r"\D", "", str(valor)) if valor is not None else ""
+    """So digitos; recompoe zeros a esquerda perdidos pelo Excel (se o CPF fechar)."""
+    digitos = re.sub(r"\D", "", str(valor)) if valor is not None else ""
+    if digitos and len(digitos) < 11:
+        completo = digitos.zfill(11)
+        if cpf_valido(completo):
+            return completo
+    return digitos
 
 
 def importar(caminho_planilha: str):
@@ -63,6 +79,8 @@ def importar(caminho_planilha: str):
             nome_funcionario = normalizar(row[idx_funcionario])
             if not nome_setor or not nome_lider or not cpf_lider or not nome_funcionario:
                 continue
+            if not cpf_valido(cpf_lider):
+                raise SystemExit(f"CPF invalido para o lider {nome_lider}: {row[idx_cpf]}")
 
             setor = setores_cache.get(nome_setor)
             if not setor:

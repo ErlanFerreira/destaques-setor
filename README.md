@@ -54,6 +54,22 @@ A planilha precisa ter cabeçalho com as colunas `setor`, `lider`, `cpf`,
 linha, com ou sem pontuação). Pode rodar de novo com uma planilha
 atualizada — não duplica quem já existe, e atualiza o CPF se ele mudar.
 
+### Atualizar a relação (entradas, saídas, trocas de líder)
+
+Com o sistema já em uso (votos/avaliações registrados), **não reimporte do zero**.
+Edite a planilha e rode a sincronização, que primeiro só simula:
+
+```bash
+python scripts/sincronizar_planilha.py planilha.xlsx            # mostra o resumo
+python scripts/sincronizar_planilha.py planilha.xlsx --aplicar  # grava
+```
+
+Entram os novos, quem mudou de líder passa para o novo líder e quem saiu da
+planilha é removido — exceto se já tiver voto/avaliação (aí o script para e
+avisa). Líderes ausentes da planilha são mantidos para preservar seus votos.
+O CPF é validado (dígitos verificadores) e zeros à esquerda perdidos pelo
+Excel são recompostos.
+
 ## Deploy (Vercel + Neon)
 
 1. Crie um projeto novo no [neon.tech](https://neon.tech) (banco separado do
