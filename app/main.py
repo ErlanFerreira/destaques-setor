@@ -108,9 +108,16 @@ def api_votos_criar(payload: dict, db: Session = Depends(get_db)):
 
 
 @app.get("/resultados", response_class=HTMLResponse)
-def resultados(request: Request, db: Session = Depends(get_db)):
+def resultados_menu(request: Request):
     if not cookie_resultados_valido(request.cookies.get(COOKIE_NAME)):
         return templates.TemplateResponse("resultados_login.html", {"request": request, "erro": None})
+    return templates.TemplateResponse("resultados_menu.html", {"request": request})
+
+
+@app.get("/resultados/destaques", response_class=HTMLResponse)
+def resultados(request: Request, db: Session = Depends(get_db)):
+    if not cookie_resultados_valido(request.cookies.get(COOKIE_NAME)):
+        return RedirectResponse(url="/resultados", status_code=303)
 
     votos = (
         db.query(Voto)

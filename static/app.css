@@ -194,3 +194,21 @@ textarea:focus { outline: 2px solid var(--brand-orange); outline-offset: 1px; bo
 .hint-cinza { color: var(--text-muted); }
 details summary { cursor: pointer; }
 a { color: var(--accent); }
+
+/* ---- menu de resultados ---- */
+.menu-resultados { text-align: center; }
+.menu-botoes { display: flex; flex-direction: column; gap: 12px; align-items: center; margin-top: 8px; }
+.btn-menu {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+}
+.btn-menu:hover { background: var(--accent-hover); }
+.btn-menu:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; }
