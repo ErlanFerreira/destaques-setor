@@ -14,7 +14,7 @@ from . import config
 from .db import get_db
 from .avaliacao_config import ESCALA, PERGUNTAS, TEXTOS, classificar
 from .models import Avaliacao, Funcionario, Lider, Setor, Voto
-from .security import COOKIE_MAX_AGE, COOKIE_NAME, cookie_resultados_valido, criar_cookie_resultados
+from .security import COOKIE_NAME, cookie_resultados_valido, criar_cookie_resultados
 from .seed import init_db
 
 
@@ -285,6 +285,13 @@ def resultados_avaliacoes_csv(request: Request, db: Session = Depends(get_db)):
     )
 
 
+@app.get("/resultados/sair")
+def resultados_sair():
+    resp = RedirectResponse(url="/resultados", status_code=303)
+    resp.delete_cookie(COOKIE_NAME)
+    return resp
+
+
 @app.post("/resultados", response_class=HTMLResponse)
 def resultados_login(request: Request, senha: str = Form(...)):
     if senha != config.RESULTS_KEY:
@@ -297,7 +304,6 @@ def resultados_login(request: Request, senha: str = Form(...)):
     resp.set_cookie(
         COOKIE_NAME,
         criar_cookie_resultados(),
-        max_age=COOKIE_MAX_AGE,
         httponly=True,
         samesite="lax",
     )
